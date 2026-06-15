@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechZone | Dodaci za telefone i pametni gedzeti</title>
+  <style>
+    :root {
+      --ink: #151821;
+      --muted: #5d6472;
+      --line: #dde3ee;
+      --panel: #ffffff;
+      --soft: #f4f7fb;
+      --blue: #1769ff;
+      --cyan: #00a6d6;
+      --green: #14a46c;
+      --dark: #0c1020;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: #dbe7ff;
+      font-size: 14px;
+      padding: 8px 18px;
+    }
+
+    .topbar-inner,
+    .nav-inner,
+    main,
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .links a {
+      text-decoration: none;
+    }
+
+    .cart-pill {
+      background: #eaf1ff;
+      color: var(--blue);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    main {
+      padding: 34px 18px 50px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-visual,
+    .section,
+    .card,
+    .product {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .hero-copy {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 44px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: white;
+    }
+
+    .hero-visual {
+      padding: 28px;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      background: #10182c;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .device {
+      width: min(220px, 80%);
+      aspect-ratio: 9 / 16;
+      border: 10px solid #222b3f;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #1769ff, #00a6d6 55%, #14a46c);
+      margin: 0 auto;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .device strong {
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 20px;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: 26px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #eaf1ff;
+      color: var(--blue);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .card h3,
+    .product h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p,
+    .product p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product {
+      overflow: hidden;
+    }
+
+    .product-art {
+      min-height: 138px;
+      background: linear-gradient(135deg, #eef4ff, #dff8ff);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 44px;
+      font-weight: 900;
+    }
+
+    .product-body {
+      padding: 18px;
+    }
+
+    .price {
+      display: block;
+      margin-top: 12px;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .mission {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #dbe7ff;
+      padding: 28px 18px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .mission {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner,
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .grid,
+      .products,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .section {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Besplatna dostava za porudzbine preko 5.000 RSD</span>
+      <span>Podrska kupcima: support@techzone.example</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo">TZ</span>
+        <span>TechZone</span>
+      </a>
+      <div class="links">
+        <a href="index.html">Pocetna</a>
+        <a href="proizvodi.html">Proizvodi</a>
+        <a href="#o-nama">O nama</a>
+        <a href="#kontakt">Kontakt</a>
+        <span class="cart-pill">Korpa: 0</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Mini web prodavnica</span>
+        <h1>Dodaci za telefon koji prate tvoj tempo.</h1>
+        <p class="lead">TechZone je online prodavnica za kupce koji zele pouzdane punjace, zastitne maske, slusalice i pametne gedzete bez komplikovanog procesa kupovine.</p>
+        <div class="actions">
+          <a class="button primary" href="proizvodi.html">Pogledaj proizvode</a>
+          <a class="button secondary" href="#kategorije">Istrazite kategorije</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="device">
+          <strong>TechZone<br>2026</strong>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>kategorije</span></div>
+          <div class="stat"><b>20+</b><span>proizvoda</span></div>
+          <div class="stat"><b>24h</b><span>podrska</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kategorije">
+      <div class="section-title">
+        <h2>Kategorije</h2>
+        <p>Prodavnica je organizovana tako da kupac brzo pronadje dodatke prema vrsti uredjaja, nameni i nacinu koriscenja.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>Zastitne maske</h3>
+          <p>Silikonske, transparentne i ojacane maske za svakodnevnu zastitu telefona.</p>
+        </article>
+        <article class="card">
+          <div class="icon">02</div>
+          <h3>Punjaci i kablovi</h3>
+          <p>Brzi kucni punjaci, auto punjaci, USB-C i Lightning kablovi.</p>
+        </article>
+        <article class="card">
+          <div class="icon">03</div>
+          <h3>Slusalice i audio</h3>
+          <p>Bluetooth slusalice, gaming modeli i kompaktni zvucnici.</p>
+        </article>
+        <article class="card">
+          <div class="icon">04</div>
+          <h3>Pametni gedzeti</h3>
+          <p>Power bank uredjaji, drzaci, tripod oprema i Bluetooth trackeri.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Izdvojeni proizvodi</h2>
+        <p>Primeri proizvoda koji ce kasnije biti dodati u WooCommerce katalog sa filtriranjem i korpom.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <div class="product-art">30W</div>
+          <div class="product-body">
+            <h3>Brzi USB-C punjac 30W</h3>
+            <p>Kompaktan punjac za telefone, tablete i manje uredjaje.</p>
+            <span class="price">2.490 RSD</span>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art">BT</div>
+          <div class="product-body">
+            <h3>TechBuds Air</h3>
+            <p>Bezicne slusalice za muziku, pozive i online nastavu.</p>
+            <span class="price">4.990 RSD</span>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art">10K</div>
+          <div class="product-body">
+            <h3>Power bank 10000 mAh</h3>
+            <p>Rezervna baterija za putovanja, skolu i svakodnevni rad.</p>
+            <span class="price">3.290 RSD</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="o-nama">
+      <div class="section-title">
+        <h2>O prodavnici</h2>
+        <p>TechZone je zamisljen kao moderan mali web shop koji povezuje prakticnost, jednostavan katalog i jasne informacije o kompatibilnosti proizvoda.</p>
+      </div>
+      <div class="mission">
+        <article class="card">
+          <h3>Misija</h3>
+          <p>Misija prodavnice je da kupcima olaksa izbor dodatne opreme za telefone kroz pregledne kategorije, realne opise i brzu online kupovinu.</p>
+        </article>
+        <article class="card">
+          <h3>Vizija</h3>
+          <p>Vizija je razvoj lokalnog online brenda koji nudi pouzdane gedzete, edukativne savete i kvalitetnu podrsku nakon kupovine.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <div class="footer-inner">
+      <span>TechZone mini web prodavnica</span>
+      <span>Autor: Nikola Vasiljevic, ITS 02/25</span>
+    </div>
+  </footer>
+</body>
+</html>

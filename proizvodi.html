@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechZone | Proizvodi</title>
+  <style>
+    :root {
+      --ink: #151821;
+      --muted: #5d6472;
+      --line: #dde3ee;
+      --panel: #ffffff;
+      --soft: #f4f7fb;
+      --blue: #1769ff;
+      --cyan: #00a6d6;
+      --green: #14a46c;
+      --orange: #f08a24;
+      --dark: #0c1020;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: #dbe7ff;
+      font-size: 14px;
+      padding: 8px 18px;
+    }
+
+    .topbar-inner,
+    .nav-inner,
+    main,
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .cart-pill {
+      background: #eaf1ff;
+      color: var(--blue);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    main {
+      padding: 34px 18px 50px;
+    }
+
+    .page-head,
+    .filters,
+    .cart-summary,
+    .product {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .page-head {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.1;
+    }
+
+    .lead {
+      margin: 14px 0 0;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eaf1ff;
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .filters,
+    .cart-summary {
+      padding: 18px;
+    }
+
+    .filters h2,
+    .cart-summary h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .filter-group {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .filter-group h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      margin: 7px 0;
+      font-size: 14px;
+    }
+
+    .cart-summary {
+      margin-top: 18px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .product-art {
+      min-height: 148px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      font-size: 42px;
+    }
+
+    .art-blue {
+      background: linear-gradient(135deg, #1769ff, #00a6d6);
+    }
+
+    .art-green {
+      background: linear-gradient(135deg, #14a46c, #00a6d6);
+    }
+
+    .art-orange {
+      background: linear-gradient(135deg, #f08a24, #1769ff);
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .category {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .product h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .product p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .chip {
+      background: #f0f4fa;
+      color: #3a4150;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .buy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .price {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      background: var(--blue);
+      color: white;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .note {
+      margin-top: 18px;
+      background: #fff7e8;
+      border: 1px solid #ffd9a8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #6b4618;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #dbe7ff;
+      padding: 28px 18px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .cart-summary {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page-head,
+      .nav-inner {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 31px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Akcija: 10% popusta na punjace ove nedelje</span>
+      <span>Sigurna kupovina | Zamena u roku od 14 dana</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="logo">TZ</span>
+        <span>TechZone</span>
+      </a>
+      <div class="links">
+        <a href="index.html">Pocetna</a>
+        <a href="proizvodi.html">Proizvodi</a>
+        <a href="#filteri">Filteri</a>
+        <span class="cart-pill">Korpa: 0 proizvoda</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-head">
+      <div>
+        <span class="eyebrow">Katalog proizvoda</span>
+        <h1>Izaberi opremu prema telefonu, budzetu i nacinu koriscenja.</h1>
+        <p class="lead">Ova stranica predstavlja osnovu buduce WooCommerce prodavnice. U pravoj verziji filteri bi bili povezani sa kategorijama, cenama, brendom i dostupnoscu proizvoda.</p>
+      </div>
+      <span class="badge">20+ proizvoda u planu</span>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar" id="filteri">
+        <section class="filters">
+          <h2>Filteri</h2>
+          <div class="filter-group">
+            <h3>Kategorija</h3>
+            <label><input type="checkbox"> Zastitne maske</label>
+            <label><input type="checkbox"> Punjaci i kablovi</label>
+            <label><input type="checkbox"> Slusalice i audio</label>
+            <label><input type="checkbox"> Pametni gedzeti</label>
+          </div>
+          <div class="filter-group">
+            <h3>Kompatibilnost</h3>
+            <label><input type="checkbox"> iPhone</label>
+            <label><input type="checkbox"> Samsung</label>
+            <label><input type="checkbox"> USB-C uredjaji</label>
+            <label><input type="checkbox"> Univerzalno</label>
+          </div>
+          <div class="filter-group">
+            <h3>Cena</h3>
+            <label><input type="radio" name="cena"> Do 1.000 RSD</label>
+            <label><input type="radio" name="cena"> 1.000 - 3.000 RSD</label>
+            <label><input type="radio" name="cena"> Preko 3.000 RSD</label>
+          </div>
+        </section>
+
+        <section class="cart-summary">
+          <h2>Korpa</h2>
+          <p>Trenutno nema dodatih proizvoda. U WooCommerce verziji ovde bi se prikazao zbir porudzbine.</p>
+          <div class="cart-row">
+            <strong>Ukupno</strong>
+            <strong>0 RSD</strong>
+          </div>
+        </section>
+      </aside>
+
+      <section>
+        <div class="products">
+          <article class="product">
+            <div class="product-art art-blue">30W</div>
+            <div class="product-body">
+              <span class="category">Punjaci i kablovi</span>
+              <h2>Brzi USB-C punjac 30W</h2>
+              <p>Brzi punjac za telefone i tablete sa zastitom od pregrevanja.</p>
+              <div class="meta">
+                <span class="chip">USB-C</span>
+                <span class="chip">Garancija</span>
+                <span class="chip">Top izbor</span>
+              </div>
+              <div class="buy-row">
+                <span class="price">2.490 RSD</span>
+                <button>Dodaj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-art art-green">BT</div>
+            <div class="product-body">
+              <span class="category">Slusalice i audio</span>
+              <h2>TechBuds Air</h2>
+              <p>Bezicne slusalice za pozive, muziku, trening i online nastavu.</p>
+              <div class="meta">
+                <span class="chip">Bluetooth</span>
+                <span class="chip">Mikrofon</span>
+                <span class="chip">24h baterija</span>
+              </div>
+              <div class="buy-row">
+                <span class="price">4.990 RSD</span>
+                <button>Dodaj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-art art-orange">10K</div>
+            <div class="product-body">
+              <span class="category">Pametni gedzeti</span>
+              <h2>Power bank 10000 mAh</h2>
+              <p>Prakticna rezervna baterija za putovanja i duge radne dane.</p>
+              <div class="meta">
+                <span class="chip">10000 mAh</span>
+                <span class="chip">2 porta</span>
+                <span class="chip">Putovanja</span>
+              </div>
+              <div class="buy-row">
+                <span class="price">3.290 RSD</span>
+                <button>Dodaj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-art art-blue">CASE</div>
+            <div class="product-body">
+              <span class="category">Zastitne maske</span>
+              <h2>Anti-shock maska</h2>
+              <p>Ojacane ivice i mat povrsina za bolju zastitu telefona.</p>
+              <div class="meta">
+                <span class="chip">Samsung</span>
+                <span class="chip">iPhone</span>
+                <span class="chip">Otporna</span>
+              </div>
+              <div class="buy-row">
+                <span class="price">1.490 RSD</span>
+                <button>Dodaj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-art art-green">CAR</div>
+            <div class="product-body">
+              <span class="category">Punjaci i kablovi</span>
+              <h2>Auto punjac sa dva porta</h2>
+              <p>Za brzo punjenje dva uredjaja tokom voznje.</p>
+              <div class="meta">
+                <span class="chip">Auto</span>
+                <span class="chip">USB-C</span>
+                <span class="chip">USB-A</span>
+              </div>
+              <div class="buy-row">
+                <span class="price">1.890 RSD</span>
+                <button>Dodaj</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-art art-orange">TRI</div>
+            <div class="product-body">
+              <span class="category">Pametni gedzeti</span>
+              <h2>Tripod za snimanje</h2>
+              <p>Stalak za telefon namenjen snimanju tutorijala i kratkih videa.</p>
+              <div class="meta">
+                <span class="chip">Video</span>
+                <span class="chip">Podesiv</span>
+                <span class="chip">Lagani model</span>
+              </div>
+              <div class="buy-row">
+                <span class="price">2.190 RSD</span>
+                <button>Dodaj</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="note">
+          Napomena: dugmad i filteri su vizuelni primer za GitHub vezbu. U WooCommerce verziji ove funkcije bi bile povezane sa pravom korpom, kategorijama i atributima proizvoda.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>TechZone mini web prodavnica</span>
+      <span>Autor: Nikola Vasiljevic, ITS 02/25</span>
+    </div>
+  </footer>
+</body>
+</html>
